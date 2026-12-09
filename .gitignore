@@ -3,5 +3,6 @@
 
 # Compiled simulation executables
 *_sim
+*_test
 
 desktop.ini

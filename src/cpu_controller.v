@@ -7,7 +7,9 @@ module cpu_controller(
 
     output reg memory_read,
     output reg alu_enable,
-    output reg register_write
+    output reg register_write,
+    output reg pc_enable,
+    output reg ir_load
 );
 
 localparam FETCH     = 2'b00,
@@ -36,28 +38,32 @@ always @(*) begin
     memory_read = 0;
     alu_enable = 0;
     register_write = 0;
-
+    pc_enable = 0;
+    ir_load = 0;
     case(state)
 
-        FETCH:
-            memory_read = 1;
+    FETCH: begin
+        memory_read = 1;
+        ir_load = 1;
+    end
 
-        DECODE: begin
-        end
+    DECODE: begin
+    end
 
-        EXECUTE:
-            alu_enable = 1;
+    EXECUTE: begin
+        alu_enable = 1;
+    end
 
-        WRITEBACK:
-            register_write = 1;
+    WRITEBACK: begin
+        register_write = 1;
+        pc_enable = 1;
+    end
 
-        default: begin
-            memory_read = 0;
-            alu_enable = 0;
-            register_write = 0;
-        end
+    default: begin
+    end
 
-    endcase
+endcase
+    
 end
 
 endmodule
