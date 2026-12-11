@@ -32,12 +32,14 @@ module processor_tb;
         // Load our program into instruction memory
         dut.fetch.imem.memory[0] = 8'b00000100;
         dut.fetch.imem.memory[1] = 8'b00010100;
-
+        dut.fetch.imem.memory[2] = 8'b01000100;
+        dut.fetch.imem.memory[3] = 8'b10000100;
+        dut.fetch.imem.memory[4] = 8'b11000100;
         #12;
         rst = 0;
 
-        // Allow the processor to execute two instructions
-        repeat (8)
+        // Allow the processor to execute three instructions
+        repeat (20)
             @(posedge clk);
 
         #1;

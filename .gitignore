@@ -6,3 +6,11 @@
 *_test
 
 desktop.ini
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Cocotb simulation build files
+sim_build/
+results.xml
