@@ -4,6 +4,7 @@
 
 module register_file(
     input clk,
+    input rst,
     input write_enable,//enables writing of data
     input [1:0] write_address,//[1:0]--> 2 bits for selecting 4 registers(00,01,10,11)
     input [7:0] write_data,//enables writing in each register
@@ -26,7 +27,13 @@ reg [7:0] registers [0:3];
 
 // Write operation
 always @(posedge clk) begin
-    if (write_enable)
+      if (rst) begin
+        registers[0] <= 8'b0;
+        registers[1] <= 8'b0;
+        registers[2] <= 8'b0;
+        registers[3] <= 8'b0;
+    end
+    else if (write_enable)
         registers[write_address] <= write_data;
 end
 

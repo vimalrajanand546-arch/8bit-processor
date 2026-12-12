@@ -30,6 +30,7 @@ instruction_decoder decoder (
  
 datapath dp (
     .clk(clk),
+    .rst(rst),
     .rs1(rs1),
     .rs2(rs2),
     .opcode(opcode),
@@ -39,6 +40,7 @@ datapath dp (
 );
 cpu_controller control (
     .clk(clk),
+    
     .rst(rst),
     .state(),
     .memory_read(),

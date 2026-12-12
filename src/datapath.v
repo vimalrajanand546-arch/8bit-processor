@@ -1,7 +1,7 @@
 
 module datapath(
     input clk,
-
+    input rst,
     input [1:0] rs1,
     input [1:0] rs2,
     input [1:0] opcode,
@@ -18,6 +18,7 @@ wire [7:0] read_data_b;
 
 register_file rf ( //connecting register bank
     .clk(clk),
+    .rst(rst),
     .write_enable(write_enable),
     .write_address(rd),
     .write_data(result),
